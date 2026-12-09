@@ -1,0 +1,1 @@
+Reviews pull requests against the spec: reads the diff, runs the tests and gives a verdict.

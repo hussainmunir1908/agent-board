@@ -1,0 +1,1 @@
+Plans and builds: turns a rough spec into a plan, writes code on a branch and opens a pull request.

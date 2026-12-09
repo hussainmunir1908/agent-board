@@ -1,0 +1,36 @@
+{
+  "vault": "vault",
+  "lanes": {
+    "backlog": "Backlog",
+    "todo": "To Do",
+    "progress": "In Progress (Agent)",
+    "review": "Review (Agent)",
+    "human": "Human Review",
+    "done": "Done"
+  },
+  "repo": {
+    "remote": "hussainmunir1908/pocket-todo",
+    "base": "main"
+  },
+  "max_review_rounds": 2,
+  "throttle_seconds": 15,
+  "retries": 3,
+  "agents": {
+    "forge": {
+      "toolsets": "file,terminal",
+      "max_turns": 40,
+      "budget_seconds": 1500
+    },
+    "lens": {
+      "toolsets": "file,terminal",
+      "max_turns": 25,
+      "budget_seconds": 900
+    },
+    "scout": {
+      "toolsets": "file",
+      "max_turns": 10,
+      "budget_seconds": 600
+    }
+  },
+  "quota_wait_seconds": 1800
+}
