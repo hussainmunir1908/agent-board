@@ -1,0 +1,58 @@
+name: Publish vault
+
+on:
+  push:
+    branches: [main]
+    paths: [vault/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: board
+      - uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: v4
+          path: quartz
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare content
+        run: |
+          rm -rf quartz/content
+          cp -r board/vault quartz/content
+          rm -rf quartz/content/.obsidian quartz/content/Templates
+          mv quartz/content/Home.md quartz/content/index.md
+          sed -i 's/pageTitle: ".*"/pageTitle: "Hermlings"/' quartz/quartz.config.ts
+          sed -i "s#baseUrl: \".*\"#baseUrl: \"${GITHUB_REPOSITORY_OWNER}.github.io/agent-board\"#" quartz/quartz.config.ts
+      - name: Build
+        working-directory: quartz
+        run: |
+          npm ci
+          npx quartz build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: quartz/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
