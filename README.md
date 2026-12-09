@@ -2,6 +2,8 @@
 
 An agent project board. Cards live in an Obsidian vault, and three small agents running on the free, open-source [Hermes](https://hermes-agent.nousresearch.com) harness pick them up, hand them to each other and leave them ready for a human to review.
 
+[Hosted vault](https://hussainmunir1908.github.io/agent-board/) · [Write-up (PDF)](docs/hermlings.pdf)
+
 ![The board](docs/screenshots/board.png)
 
 | Agent | Job | Lane |
@@ -81,7 +83,7 @@ vault/        the Obsidian vault (board, tasks, agent cards, log)
 assets/       pixel character generator
 scripts/      window screenshot helper (Windows)
 tests/        pipeline tests using stub agents
-docs/         screenshots and the write-up
+docs/         screenshots and the write-up (hermlings.pdf)
 ```
 
 Run the tests with `python -m unittest`.
