@@ -1,0 +1,20 @@
+.theme-light {
+  --background-primary: #eff2ec;
+  --background-secondary: #e4e9e0;
+  --text-normal: #0f1f2e;
+  --text-muted: #405160;
+  --interactive-accent: #ffd23f;
+  --interactive-accent-hover: #ffdd66;
+  --text-on-accent: #0f1f2e;
+  --code-background: #e4e9e0;
+  --code-normal: #0f1f2e;
+  --font-interface: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-monospace: "JetBrains Mono", ui-monospace, monospace;
+}
+.kanban-plugin__lane { background: #fafbf7; border: 1px solid #d6dcd0; }
+.kanban-plugin__lane-header-wrapper { border-bottom: 3px solid #ffd23f; }
+.kanban-plugin__lane-title-text { font-weight: 700; letter-spacing: .02em; }
+.kanban-plugin__item { background: #ffffff; border: 1px solid #0f1f2e; border-radius: 2px; box-shadow: 3px 3px 0 #ffd23f; }
+.kanban-plugin__item-title-wrapper a.internal-link { color: #0f1f2e; font-weight: 600; }
+.markdown-rendered .task-list-item.is-checked { text-decoration: none; color: var(--text-normal); }
+.markdown-rendered .task-list-item.is-checked > p, .markdown-rendered ul > li.task-list-item.is-checked { text-decoration: none; }

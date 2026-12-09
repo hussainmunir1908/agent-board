@@ -1,0 +1,9 @@
+{
+  "new-note-folder": "Tasks",
+  "new-note-template": "Templates/Task.md",
+  "date-display-format": "YYYY-MM-DD",
+  "show-relative-date": false,
+  "move-dates": false,
+  "move-tags": false,
+  "hide-card-count": false
+}
