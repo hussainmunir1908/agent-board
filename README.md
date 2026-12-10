@@ -2,7 +2,7 @@
 
 An agent project board. Cards live in an Obsidian vault, and three small agents running on the free, open-source [Hermes](https://hermes-agent.nousresearch.com) harness pick them up, hand them to each other and leave them ready for a human to review.
 
-[Hosted vault](https://hussainmunir1908.github.io/agent-board/) · [Write-up (PDF)](docs/hermlings.pdf) · [Slides (PPTX)](docs/hermlings.pptx)
+[Hosted vault](https://hussainmunir1908.github.io/agent-board/) · [Write-up (PDF)](docs/hermlings.pdf) 
 
 ![The board](docs/screenshots/board.png)
 
