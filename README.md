@@ -2,7 +2,7 @@
 
 An agent project board. Cards live in an Obsidian vault, and three small agents running on the free, open-source [Hermes](https://hermes-agent.nousresearch.com) harness pick them up, hand them to each other and leave them ready for a human to review.
 
-[Hosted vault](https://hussainmunir1908.github.io/agent-board/) · [Write-up (PDF)](docs/hermlings.pdf)
+[Hosted vault](https://hussainmunir1908.github.io/agent-board/) · [Write-up (PDF)](docs/hermlings.pdf) · [Slides (PPTX)](docs/hermlings.pptx)
 
 ![The board](docs/screenshots/board.png)
 
@@ -61,7 +61,7 @@ You need Python 3.11+, Git, the [GitHub CLI](https://cli.github.com) signed in w
 
 3. Open the `vault/` folder in Obsidian and trust the vault so the Kanban plugin runs.
 
-Presets live in `config/models.json`: `gemini` uses `gemini-3.1-flash-lite` with two fallbacks, and `local` points at an Ollama model. Small local models (tested with `qwen3:8b` on a 6 GB GPU) were too unreliable at tool calling for the build step, so Gemini is the default.
+Presets live in `config/models.json`: `gemini` uses `gemini-3.5-flash-lite` with `gemini-3.1-flash-lite` as the fallback, and `local` points at an Ollama model. Small local models (tested with `qwen3:8b` on a 6 GB GPU) were too unreliable at tool calling for the build step, so Gemini is the default.
 
 ## Use
 

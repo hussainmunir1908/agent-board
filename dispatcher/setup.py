@@ -69,6 +69,10 @@ def use_model(cfg: Config, name: str) -> None:
         for key, value in preset.items():
             hermes("-p", agent, "config", "set", f"model.{key}", str(value))
         if name == "gemini":
-            hermes("-p", agent, "config", "unset", "model.base_url")
+            try:
+                hermes("-p", agent, "config", "unset", "model.base_url")
+            except RuntimeError as err:
+                if "not set" not in str(err):
+                    raise
         hermes("-p", agent, "config", "set", "fallback_providers", json.dumps(fallbacks))
         print(f"{agent}: {name}")
